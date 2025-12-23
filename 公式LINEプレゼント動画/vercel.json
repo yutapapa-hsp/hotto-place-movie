@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "line-present-video",
+  "builds": [
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    }
+  ]
+}

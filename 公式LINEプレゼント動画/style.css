@@ -1,0 +1,366 @@
+:root {
+    /* カラーパレット */
+    --color-bg: #FDFCF5;
+    /* オフホワイト・クリーム */
+    --color-text-main: #4A4A4A;
+    /* 濃いグレー */
+    --color-text-sub: #666666;
+    /* 少し薄いグレー */
+    --color-accent-primary: #8DA399;
+    /* セージグリーン */
+    --color-accent-secondary: #BFA588;
+    /* アースカラー（ベージュ・ブラウン系） */
+    --color-white: #FFFFFF;
+    --color-shadow: rgba(0, 0, 0, 0.05);
+
+    /* フォント */
+    --font-main: 'M PLUS Rounded 1c', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ヘッダー */
+.site-header {
+    padding: 20px 0;
+    background-color: var(--color-bg);
+    text-align: center;
+}
+
+.site-header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent-primary);
+}
+
+/* ヒーローセクション */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    min-height: 400px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.hero-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 画像がない場合のフォールバック */
+    background: linear-gradient(135deg, #e0eadd 0%, #fdfcf5 100%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.3);
+    /* 少し白を乗せて柔らかく */
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(141, 163, 153, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--color-text-main);
+    line-height: 1.5;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    color: var(--color-text-sub);
+}
+
+/* カリキュラム（アコーディオン） */
+.curriculum-section {
+    padding-bottom: 80px;
+}
+
+.accordion-item {
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 15px var(--color-shadow);
+    overflow: hidden;
+    border: 1px solid rgba(141, 163, 153, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.accordion-item:hover {
+    transform: translateY(-2px);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--color-text-main);
+    transition: background-color 0.3s;
+}
+
+/* .accordion-header:hover {
+    background-color: #f8fcf9;
+} */
+
+.chapter-label {
+    display: inline-block;
+    background-color: var(--color-accent-primary);
+    color: var(--color-white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.chapter-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-grow: 1;
+}
+
+.accordion-icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+    content: '';
+    position: absolute;
+    background-color: var(--color-accent-primary);
+    transition: transform 0.3s ease;
+    border-radius: 2px;
+}
+
+.accordion-icon::before {
+    top: 11px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+}
+
+.accordion-icon::after {
+    top: 0;
+    left: 11px;
+    width: 2px;
+    height: 100%;
+}
+
+/* アコーディオンが開いている状態 */
+.accordion-item.is-open .accordion-icon::after {
+    transform: rotate(90deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background-color: #FAFAFA;
+}
+
+
+
+.lesson-list {
+    padding: 30px 25px;
+}
+
+/* 動画カード */
+.lesson-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.lesson-card:last-child {
+    margin-bottom: 0;
+}
+
+.lesson-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--color-accent-secondary);
+    padding-left: 10px;
+    color: var(--color-text-main);
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #EEE;
+    margin-bottom: 15px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* アクションボタンエリア */
+.action-area {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.action-area.highlight-action {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-action {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border: 2px solid var(--color-accent-primary);
+    color: var(--color-accent-primary);
+    background-color: transparent;
+}
+
+.btn-action:hover {
+    background-color: var(--color-accent-primary);
+    color: var(--color-white);
+}
+
+.btn-primary {
+    background-color: var(--color-accent-primary);
+    color: var(--color-white);
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    box-shadow: 0 5px 15px rgba(141, 163, 153, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #7A9188;
+    /* 少し濃く */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(141, 163, 153, 0.5);
+}
+
+/* フッター */
+.site-footer {
+    background-color: #EFECE1;
+    padding: 30px 0;
+    text-align: center;
+    color: var(--color-text-sub);
+    font-size: 0.8rem;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .site-header h1 {
+        font-size: 1rem;
+    }
+
+    .hero-content {
+        width: 85%;
+        padding: 25px;
+    }
+
+    .hero-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .accordion-header {
+        padding: 15px;
+        flex-wrap: wrap;
+        /* スマホでレイアウト崩れを防ぐ */
+    }
+
+    .chapter-label {
+        margin-bottom: 5px;
+        font-size: 0.8rem;
+    }
+
+    .chapter-title {
+        font-size: 1rem;
+        width: 100%;
+        /* タイトルを改行させる */
+        margin-top: 5px;
+    }
+
+    .accordion-icon {
+        position: absolute;
+        right: 15px;
+        top: 20px;
+    }
+
+    .lesson-list {
+        padding: 15px;
+    }
+
+    .lesson-card {
+        padding: 15px;
+    }
+
+    .btn-action {
+        width: 100%;
+        text-align: center;
+    }
+}
